@@ -87,7 +87,7 @@ if source_type == "Image":
         frame = np.array(image)
         
         with col1:
-            st.image(image, caption="Original Image", use_column_width=True)
+            st.image(image, caption="Original Image", use_container_width=True)
             
         with st.spinner("Running Inference..."):
             # Convert RGB (PIL) to BGR (OpenCV)
@@ -100,7 +100,7 @@ if source_type == "Image":
             rgb_annotated = cv2.cvtColor(annotated_frame, cv2.COLOR_BGR2RGB)
             
         with col2:
-            st.image(rgb_annotated, caption="Processed Image", use_column_width=True)
+            st.image(rgb_annotated, caption="Processed Image", use_container_width=True)
             st.success("Detection complete!")
 
 elif source_type == "Video":
